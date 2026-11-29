@@ -11,7 +11,13 @@ done
 # shellcheck source=../../_lib/dogfood-env.sh
 source ../../_lib/dogfood-env.sh ruby
 export OWLPANE_DOGFOOD_MODE="${OWLPANE_DOGFOOD_MODE:-rich}"
-bundle config set --local path vendor/bundle
-bundle install --quiet
-bundle exec ruby app.rb
+# Avoid stale Gemfile.lock BUNDLED WITH failing after Homebrew Ruby upgrades.
+BUNDLER_VER="$(ruby -rbundler -e 'print Bundler::VERSION' 2>/dev/null || true)"
+BUNDLE_CMD=(bundle)
+if [ -n "$BUNDLER_VER" ]; then
+  BUNDLE_CMD=(ruby -S "bundle" "_${BUNDLER_VER}_")
+fi
+"${BUNDLE_CMD[@]}" config set --local path vendor/bundle
+"${BUNDLE_CMD[@]}" install --quiet
+"${BUNDLE_CMD[@]}" exec ruby app.rb
 node ../../_lib/dogfood-emit-log.mjs || true

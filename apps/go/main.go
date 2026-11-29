@@ -83,7 +83,9 @@ func main() {
 		}
 	}
 
-	if err := shutdown(ctx); err != nil {
+	shutCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
+	defer cancel()
+	if err := shutdown(shutCtx); err != nil {
 		log.Fatal(err)
 	}
 	fmt.Printf("span emitted (%s)\n", mustService())

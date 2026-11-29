@@ -2,8 +2,15 @@
 # Re-emit one rich burst per runtime on an interval (Java/Python/Ruby/Go/Rust/PHP/.NET/RN/Serverless).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [ -f "$ROOT/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT/.env"
+  set +a
+fi
+export OWLPANE_INGEST_KEY_WEB_SQLITE="${OWLPANE_INGEST_KEY_WEB_SQLITE:-${OWLPANE_INGEST_KEY_WEB_SQLLITE:-${OWLPANE_INGEST_KEY_WEB_SQLLTE:-}}}"
 INTERVAL="${DOGFOOD_RUNTIME_TICK_SEC:-45}"
-APPS=(go java python ruby rust php dotnet react-native serverless node browser)
+APPS=(go java python ruby rust php dotnet react-native serverless node browser web-sqlite)
 
 # shellcheck source=./_lib/dogfood-target.sh
 source "$ROOT/scripts/_lib/dogfood-target.sh"
@@ -28,12 +35,15 @@ fi
 while true; do
   for id in "${APPS[@]}"; do
     tick="$ROOT/apps/$id/run.sh"
-    if [[ "$id" == "browser" && -x "$ROOT/apps/browser/dogfood-tick.sh" ]]; then
-      tick="$ROOT/apps/browser/dogfood-tick.sh"
+    if [[ ( "$id" == "browser" || "$id" == "web-sqlite" ) && -x "$ROOT/apps/$id/dogfood-tick.sh" ]]; then
+      tick="$ROOT/apps/$id/dogfood-tick.sh"
     fi
     if [[ -x "$tick" ]]; then
       echo "[dogfood-ticker] $id"
-      "$tick" || echo "[dogfood-ticker] $id failed (continuing)" >&2
+      (
+        unset OWLPANE_INGEST_KEY OTEL_SERVICE_NAME OTEL_RESOURCE_ATTRIBUTES OWLPANE_DOGFOOD_APP_ID OWLPANE_DOGFOOD_PROJECT
+        "$tick"
+      ) || echo "[dogfood-ticker] $id failed (continuing)" >&2
     fi
   done
   sleep "$INTERVAL"

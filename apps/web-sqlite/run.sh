@@ -9,7 +9,9 @@ if [ -f "$ROOT/.env" ]; then
   set +a
 fi
 cd "$APP_DIR"
-if [ ! -d node_modules ]; then
+TARGET_SDK="$(cat "$ROOT/sdk-published.version" 2>/dev/null | tr -d '[:space:]' || echo "0.2.0")"
+INSTALLED_SDK="$(node -p "require('./node_modules/@owlpane/node/package.json').version" 2>/dev/null || true)"
+if [ ! -d node_modules ] || [ "$INSTALLED_SDK" != "$TARGET_SDK" ]; then
   npm install --no-audit --no-fund
 fi
 if [ ! -f dist/web/index.html ]; then

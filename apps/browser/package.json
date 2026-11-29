@@ -7,7 +7,7 @@
     "start": "node --import tsx src/main.ts"
   },
   "dependencies": {
-    "@owlpane/browser": "*"
+    "@owlpane/browser": "0.2.0"
   },
   "devDependencies": {
     "tsx": "^4.20.6",

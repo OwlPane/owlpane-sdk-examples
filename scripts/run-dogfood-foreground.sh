@@ -3,14 +3,16 @@
 # Not detached — use run-dogfood-loop-daemon.sh for background.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-# shellcheck source=./_lib/dogfood-sdk-source.sh
-source "$ROOT/scripts/_lib/dogfood-sdk-source.sh"
 if [ -f "$ROOT/.env" ]; then
   set -a
   # shellcheck disable=SC1091
   source "$ROOT/.env"
   set +a
 fi
+# Support the common double-L spelling in local .env files.
+export OWLPANE_INGEST_KEY_WEB_SQLITE="${OWLPANE_INGEST_KEY_WEB_SQLITE:-${OWLPANE_INGEST_KEY_WEB_SQLLITE:-${OWLPANE_INGEST_KEY_WEB_SQLLTE:-}}}"
+# shellcheck source=./_lib/dogfood-sdk-source.sh
+source "$ROOT/scripts/_lib/dogfood-sdk-source.sh"
 export OWLPANE_API_URL="${OWLPANE_API_URL:-http://127.0.0.1:4100}"
 export OWLPANE_INGEST_URL="${OWLPANE_INGEST_URL:-http://127.0.0.1:4318}"
 export OWLPANE_ENVIRONMENT="${OWLPANE_ENVIRONMENT:-development}"
@@ -47,19 +49,22 @@ if ! node "$ROOT/scripts/check-dogfood-cell.mjs"; then
 fi
 
 DEMO_PID=""
+WEB_SQLITE_PID=""
 cleanup() {
-  if [ -n "$DEMO_PID" ] && kill -0 "$DEMO_PID" 2>/dev/null; then
-    echo ""
-    echo "[dogfood-foreground] stopping demo-server (pid $DEMO_PID)"
-    kill "$DEMO_PID" 2>/dev/null || true
-    wait "$DEMO_PID" 2>/dev/null || true
-  fi
+  echo ""
+  for pid in "$WEB_SQLITE_PID" "$DEMO_PID"; do
+    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+      # Kill direct child processes too (subshell pipelines do not forward SIGTERM on macOS).
+      pkill -P "$pid" 2>/dev/null || true
+      kill "$pid" 2>/dev/null || true
+      wait "$pid" 2>/dev/null || true
+    fi
+  done
 }
 trap cleanup EXIT INT TERM
 
 echo "[dogfood-foreground] ingest ${OWLPANE_INGEST_URL} · env ${OWLPANE_ENVIRONMENT} · tick every ${DOGFOOD_RUNTIME_TICK_SEC}s"
 echo "[dogfood-foreground] starting demo-server → ${OWLPANE_INGEST_URL} (http://127.0.0.1:4399)"
-# Demo runs as a child job; lines are prefixed so you see traffic in this terminal.
 (
   "$ROOT/apps/demo-server/run.sh" 2>&1 | while IFS= read -r line; do
     printf '[demo-server] %s\n' "$line"
@@ -75,5 +80,24 @@ for _ in $(seq 1 20); do
   sleep 1
 done
 
+if [ -n "${OWLPANE_INGEST_KEY_WEB_SQLITE:-}" ] && [ -x "$ROOT/apps/web-sqlite/run.sh" ]; then
+  WEB_PORT="${WEB_SQLITE_PORT:-4410}"
+  echo "[dogfood-foreground] starting web-sqlite (Browser + SQLite/Node) → http://127.0.0.1:${WEB_PORT}"
+  (
+    WEB_SQLITE_PORT="$WEB_PORT" "$ROOT/apps/web-sqlite/run.sh" 2>&1 | while IFS= read -r line; do
+      printf '[web-sqlite] %s\n' "$line"
+    done
+  ) &
+  WEB_SQLITE_PID=$!
+  for _ in $(seq 1 20); do
+    if curl -sf "http://127.0.0.1:${WEB_PORT}/api/health" >/dev/null 2>&1; then
+      echo "[dogfood-foreground] web-sqlite ready (pid $WEB_SQLITE_PID)"
+      break
+    fi
+    sleep 1
+  done
+fi
+
 echo "[dogfood-foreground] runtime ticker (Ctrl+C to stop)"
-exec "$ROOT/scripts/run-dogfood-runtime-ticker.sh"
+# Do not use exec here so trap cleanup stops demo-server and web-sqlite on Ctrl+C.
+"$ROOT/scripts/run-dogfood-runtime-ticker.sh"

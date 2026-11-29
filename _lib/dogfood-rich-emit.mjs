@@ -24,6 +24,7 @@ const {
 } = require("@owlpane/node");
 
 process.env.OWLPANE_METRICS_EXPORT_INTERVAL_MS ??= "3000";
+process.env.OTEL_METRIC_EXPORT_TIMEOUT ??= "3000";
 
 const appId = process.env.OWLPANE_DOGFOOD_APP_ID ?? "node";
 
@@ -56,7 +57,10 @@ if (appId === "php") {
 if (appId === "serverless") {
   demoAttrs["faas.name"] = "owlpane-dogfood-fn";
   demoAttrs["faas.trigger"] = "http";
+  demoAttrs["faas.coldstart"] = Math.random() < 0.25 ? "true" : "false";
   demoAttrs["cloud.provider"] = "aws";
+  demoAttrs["cloud.platform"] = "aws_lambda";
+  demoAttrs["cloud.region"] = "eu-central-1";
 }
 if (appId === "react-native") {
   demoAttrs["screen.name"] = "Home";
@@ -145,43 +149,62 @@ if (rich) {
     go: [
       "process.cpu.utilization",
       "process.memory.usage",
+      "go.goroutine.count",
+      "go.memory.used",
+      "go.memory.limit",
+      "go.schedule.duration",
       "process.runtime.go.goroutines",
       "process.runtime.go.gc.count",
-      "go.memory.heap.alloc",
-      "go.memory.heap.sys",
     ],
     rust: [
       "process.cpu.utilization",
       "process.memory.usage",
       "process.runtime.rust.threads",
       "process.runtime.rust.memory.usage",
+      "tokio.task.active",
     ],
     php: [
       "process.cpu.utilization",
       "process.memory.usage",
       "process.runtime.php.memory.usage",
       "process.runtime.php.memory.limit",
+      "phpfpm.processes.active",
     ],
     dotnet: [
       "process.cpu.utilization",
       "process.memory.usage",
+      "dotnet.gc.last_collection.heap.size",
+      "dotnet.gc.collections",
+      "dotnet.gc.pause.time",
+      "dotnet.thread_pool.thread.count",
+      "dotnet.process.memory.working_set",
       "process.runtime.dotnet.thread.count",
       "process.runtime.dotnet.gc.heap.size",
       "process.runtime.dotnet.gc.collections.count",
     ],
     "react-native": ["process.cpu.utilization", "process.memory.usage"],
-    serverless: ["process.cpu.utilization", "process.memory.usage"],
+    serverless: [
+      "faas.invoke_duration",
+      "faas.init_duration",
+      "faas.mem_usage",
+      "process.cpu.utilization",
+      "process.memory.usage",
+    ],
   };
   const gauges = gaugesByApp[appId] ?? ["process.cpu.utilization", "process.memory.usage"];
   for (const name of gauges) {
     const g = meter.createObservableGauge(name);
     g.addCallback((obs) => {
       const v =
-        name.includes("goroutines") ? 48 + Math.floor(Math.random() * 20)
+        name.includes("goroutine") ? 48 + Math.floor(Math.random() * 20)
+        : name.includes("tokio") || name.includes("phpfpm") ? 8 + Math.floor(Math.random() * 12)
         : name.includes("thread") ? 12 + Math.floor(Math.random() * 6)
+        : name.includes("schedule.duration") || name.includes("pause.time") ? 0.002 + Math.random() * 0.015
+        : name.includes("invoke_duration") ? 0.045 + Math.random() * 0.14
+        : name.includes("init_duration") ? 0.18 + Math.random() * 0.25
         : name.includes("gc.count") || name.includes("collections") ? 40 + Math.floor(Math.random() * 30)
-        : name.includes("memory") || name.includes("heap") ? 50_000_000 + Math.random() * 10_000_000
         : name.includes("limit") ? 128_000_000
+        : name.includes("memory") || name.includes("heap") || name.includes("mem_usage") || name.includes("working_set") ? 50_000_000 + Math.random() * 10_000_000
         : 0.18 + Math.random() * 0.12;
       obs.observe(v);
     });

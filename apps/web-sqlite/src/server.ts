@@ -18,10 +18,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(__dirname, "..");
 
 process.env.OWLPANE_METRICS_EXPORT_INTERVAL_MS ??= "5000";
+process.env.OTEL_METRIC_EXPORT_TIMEOUT ??= "5000";
 
 const ingestUrl = (process.env.OWLPANE_INGEST_URL ?? process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? "http://127.0.0.1:4318").replace(/\/+$/, "");
-const apiKey = process.env.OWLPANE_INGEST_KEY_WEB_SQLITE ?? process.env.OWLPANE_INGEST_KEY_NODE ?? process.env.OWLPANE_INGEST_KEY ?? "";
-const browserKey = process.env.OWLPANE_INGEST_KEY_BROWSER ?? apiKey;
+const apiKey =
+  process.env.OWLPANE_INGEST_KEY_WEB_SQLITE ||
+  process.env.OWLPANE_INGEST_KEY_WEB_SQLLITE ||
+  process.env.OWLPANE_INGEST_KEY_WEB_SQLLTE ||
+  process.env.OWLPANE_INGEST_KEY_NODE ||
+  process.env.OWLPANE_INGEST_KEY ||
+  "";
+const browserKey = process.env.OWLPANE_INGEST_KEY_BROWSER || apiKey;
 const environment = process.env.OWLPANE_ENVIRONMENT ?? "development";
 const release = process.env.OWLPANE_SERVICE_VERSION ?? process.env.OWLPANE_SDK_VERSION ?? "0.2.0";
 const serviceName = process.env.OTEL_SERVICE_NAME ?? "owlpane-web-sqlite";
