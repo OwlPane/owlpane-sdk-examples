@@ -1,2 +1,2 @@
-owlpane>=0.1.12
+owlpane>=0.2.0
 opentelemetry-instrumentation-system-metrics>=0.49b0

@@ -7,7 +7,13 @@ import crypto from "node:crypto";
 
 const appUrl = (process.env.WEB_SQLITE_URL ?? "http://127.0.0.1:4410").replace(/\/+$/, "");
 const ingestUrl = (process.env.OWLPANE_INGEST_URL ?? "http://127.0.0.1:4318").replace(/\/+$/, "");
-const browserKey = process.env.OWLPANE_INGEST_KEY_BROWSER ?? process.env.OWLPANE_INGEST_KEY_WEB_SQLITE ?? process.env.OWLPANE_INGEST_KEY ?? "";
+const browserKey =
+  process.env.OWLPANE_INGEST_KEY_WEB_SQLITE ||
+  process.env.OWLPANE_INGEST_KEY_WEB_SQLLITE ||
+  process.env.OWLPANE_INGEST_KEY_WEB_SQLLTE ||
+  process.env.OWLPANE_INGEST_KEY_BROWSER ||
+  process.env.OWLPANE_INGEST_KEY ||
+  "";
 const serviceName = process.env.OWLPANE_BROWSER_SERVICE_NAME ?? "owlpane-web-sqlite-browser";
 const environment = process.env.OWLPANE_ENVIRONMENT ?? "development";
 const release = process.env.OWLPANE_SERVICE_VERSION ?? process.env.OWLPANE_SDK_VERSION ?? "0.2.0";

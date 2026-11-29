@@ -66,7 +66,7 @@ try {
   await healthz()
   console.log(`OK  ${INGEST}/healthz`)
   if (otlpTraces) {
-    const start = '1000000000000000000'
+    const start = String(BigInt(Date.now()) * 1_000_000n)
     await probe('/v1/traces', {
       resourceSpans: [
         {

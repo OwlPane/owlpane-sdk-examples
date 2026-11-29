@@ -5,8 +5,10 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEMO_PIDFILE="${OWLPANE_DEMO_PIDFILE:-/tmp/owlpane-demo-server.pid}"
+WEB_PIDFILE="${OWLPANE_WEB_SQLITE_PIDFILE:-/tmp/owlpane-web-sqlite.pid}"
 TICKER_PIDFILE="${OWLPANE_RUNTIME_TICKER_PIDFILE:-/tmp/owlpane-runtime-ticker.pid}"
 DEMO_LOG="${OWLPANE_DEMO_LOG:-/tmp/owlpane-demo-server.log}"
+WEB_LOG="${OWLPANE_WEB_SQLITE_LOG:-/tmp/owlpane-web-sqlite.log}"
 TICKER_LOG="${OWLPANE_RUNTIME_TICKER_LOG:-/tmp/owlpane-runtime-ticker.log}"
 
 read_pid() {
@@ -30,6 +32,7 @@ ensure_env() {
     source "$ROOT/.env"
     set +a
   fi
+  export OWLPANE_INGEST_KEY_WEB_SQLITE="${OWLPANE_INGEST_KEY_WEB_SQLITE:-${OWLPANE_INGEST_KEY_WEB_SQLLITE:-${OWLPANE_INGEST_KEY_WEB_SQLLTE:-}}}"
   export OWLPANE_API_URL="${OWLPANE_API_URL:-http://127.0.0.1:4100}"
   export OWLPANE_INGEST_URL="${OWLPANE_INGEST_URL:-http://127.0.0.1:4318}"
   export OWLPANE_ENVIRONMENT="${OWLPANE_ENVIRONMENT:-development}"
@@ -48,10 +51,8 @@ start_ticker() {
   fi
   chmod +x "$ROOT/scripts/run-dogfood-runtime-ticker.sh" "$ROOT"/apps/*/run.sh 2>/dev/null || true
   echo "Starting runtime ticker → ${OWLPANE_INGEST_URL} every ${DOGFOOD_RUNTIME_TICK_SEC:-45}s (log $TICKER_LOG)"
-  {
-    echo "--- $(date -u +%Y-%m-%dT%H:%M:%SZ) runtime-ticker start ---"
-    exec "$ROOT/scripts/run-dogfood-runtime-ticker.sh"
-  } >> "$TICKER_LOG" 2>&1 &
+  echo "--- $(date -u +%Y-%m-%dT%H:%M:%SZ) runtime-ticker start ---" >> "$TICKER_LOG"
+  nohup "$ROOT/scripts/run-dogfood-runtime-ticker.sh" >> "$TICKER_LOG" 2>&1 </dev/null &
   echo $! > "$TICKER_PIDFILE"
   echo "runtime ticker started (pid $(read_pid "$TICKER_PIDFILE"), log $TICKER_LOG)"
 }
@@ -83,10 +84,8 @@ start_demo() {
   fi
 
   echo "Starting continuous demo-server → ${OWLPANE_INGEST_URL} (log $DEMO_LOG)"
-  {
-    echo "--- $(date -u +%Y-%m-%dT%H:%M:%SZ) demo-server start ---"
-    exec "$ROOT/apps/demo-server/run.sh"
-  } >> "$DEMO_LOG" 2>&1 &
+  echo "--- $(date -u +%Y-%m-%dT%H:%M:%SZ) demo-server start ---" >> "$DEMO_LOG"
+  nohup "$ROOT/apps/demo-server/run.sh" >> "$DEMO_LOG" 2>&1 </dev/null &
   echo $! > "$DEMO_PIDFILE"
   for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
     sleep 1
@@ -119,16 +118,73 @@ stop_demo() {
   rm -f "$DEMO_PIDFILE"
 }
 
+find_web_listener_pid() {
+  lsof -t -iTCP:"${WEB_SQLITE_PORT:-4410}" -sTCP:LISTEN 2>/dev/null | head -1 || true
+}
+
+start_web_sqlite() {
+  if [ -z "${OWLPANE_INGEST_KEY_WEB_SQLITE:-}" ] || [ ! -x "$ROOT/apps/web-sqlite/run.sh" ]; then
+    return 0
+  fi
+  local pid port="${WEB_SQLITE_PORT:-4410}"
+  pid="$(read_pid "$WEB_PIDFILE")"
+  if running_pid "$pid"; then
+    echo "web-sqlite already running (pid $pid, log $WEB_LOG)"
+    return 0
+  fi
+  pid="$(find_web_listener_pid)"
+  if [ -n "$pid" ]; then
+    echo "$pid" > "$WEB_PIDFILE"
+    echo "web-sqlite already listening on :${port} (pid $pid, log $WEB_LOG)"
+    return 0
+  fi
+  echo "Starting web-sqlite (Browser + SQLite/Node) → http://127.0.0.1:${port} (log $WEB_LOG)"
+  echo "--- $(date -u +%Y-%m-%dT%H:%M:%SZ) web-sqlite start ---" >> "$WEB_LOG"
+  WEB_SQLITE_PORT="$port" nohup "$ROOT/apps/web-sqlite/run.sh" >> "$WEB_LOG" 2>&1 </dev/null &
+  echo $! > "$WEB_PIDFILE"
+  for _ in $(seq 1 20); do
+    sleep 1
+    pid="$(find_web_listener_pid)"
+    if [ -n "$pid" ]; then
+      echo "$pid" > "$WEB_PIDFILE"
+      echo "web-sqlite started (pid $pid, http://127.0.0.1:${port}, log $WEB_LOG)"
+      return 0
+    fi
+  done
+  echo "web-sqlite failed to start; see $WEB_LOG" >&2
+  tail -20 "$WEB_LOG" >&2 || true
+  rm -f "$WEB_PIDFILE"
+  return 1
+}
+
+stop_web_sqlite() {
+  local pid
+  pid="$(read_pid "$WEB_PIDFILE")"
+  if running_pid "$pid"; then
+    kill "$pid" 2>/dev/null || true
+    sleep 1
+    running_pid "$pid" && kill -9 "$pid" 2>/dev/null || true
+  fi
+  pid="$(find_web_listener_pid)"
+  if [ -n "$pid" ]; then
+    kill "$pid" 2>/dev/null || true
+  fi
+  pkill -f "apps/web-sqlite/run.sh" 2>/dev/null || true
+  rm -f "$WEB_PIDFILE"
+}
+
 start() {
   ensure_env
-  start_ticker
   start_demo
+  start_web_sqlite
+  start_ticker
 }
 
 stop() {
-  stop_demo
   stop_ticker
-  echo "dogfood loop stopped (demo-server + runtime ticker)"
+  stop_web_sqlite
+  stop_demo
+  echo "dogfood loop stopped (demo-server + web-sqlite + runtime ticker)"
 }
 
 status() {
@@ -150,6 +206,13 @@ status() {
   else
     echo "demo-server: not running"
     ok=1
+  fi
+  pid="$(read_pid "$WEB_PIDFILE")"
+  if running_pid "$pid" || [ -n "$(find_web_listener_pid)" ]; then
+    pid="${pid:-$(find_web_listener_pid)}"
+    echo "web-sqlite: running pid=$pid log=$WEB_LOG"
+  elif [ -n "${OWLPANE_INGEST_KEY_WEB_SQLITE:-}" ]; then
+    echo "web-sqlite: not running"
   fi
   return "$ok"
 }

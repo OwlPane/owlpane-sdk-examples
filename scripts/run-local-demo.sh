@@ -8,6 +8,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MODE="${1:---once}"
 
+if [ -f "$ROOT/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT/.env"
+  set +a
+fi
+export OWLPANE_INGEST_KEY_WEB_SQLITE="${OWLPANE_INGEST_KEY_WEB_SQLITE:-${OWLPANE_INGEST_KEY_WEB_SQLLITE:-}}"
 export OWLPANE_API_URL="${OWLPANE_API_URL:-http://127.0.0.1:4100}"
 export OWLPANE_INGEST_URL="${OWLPANE_INGEST_URL:-http://127.0.0.1:4318}"
 export OWLPANE_ENVIRONMENT="${OWLPANE_ENVIRONMENT:-development}"
@@ -20,11 +27,11 @@ fi
 
 if [ "$MODE" = "--loop" ]; then
   echo "Starting continuous demo-server (Node.js) + runtime ticker every ${DOGFOOD_RUNTIME_TICK_SEC:-45}s…"
-  chmod +x "$ROOT/apps/demo-server/run.sh" "$ROOT/scripts/run-dogfood-runtime-ticker.sh" "$ROOT"/apps/*/run.sh 2>/dev/null || true
+  chmod +x "$ROOT/apps/demo-server/run.sh" "$ROOT/scripts/run-dogfood-runtime-ticker.sh" "$ROOT"/apps/*/run.sh "$ROOT"/apps/*/dogfood-tick.sh 2>/dev/null || true
   "$ROOT/scripts/run-dogfood-runtime-ticker.sh" &
   TICKER_PID=$!
-  trap 'kill "$TICKER_PID" 2>/dev/null || true' EXIT INT TERM
-  exec "$ROOT/apps/demo-server/run.sh"
+  trap 'pkill -P "$TICKER_PID" 2>/dev/null || true; kill "$TICKER_PID" 2>/dev/null || true' EXIT INT TERM
+  "$ROOT/apps/demo-server/run.sh"
 else
   echo "Running one-shot rich telemetry pass across all example apps…"
   chmod +x "$ROOT/run-dogfood.sh"
