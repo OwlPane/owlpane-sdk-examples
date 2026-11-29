@@ -56,6 +56,12 @@
       "ingestKeyEnv": "OWLPANE_INGEST_KEY_BROWSER"
     },
     {
+      "id": "web-sqlite",
+      "project": "owlpane-web-sqlite",
+      "dir": "apps/web-sqlite",
+      "ingestKeyEnv": "OWLPANE_INGEST_KEY_WEB_SQLITE"
+    },
+    {
       "id": "react-native",
       "project": "owlpane-sdk-react-native",
       "dir": "apps/react-native",
