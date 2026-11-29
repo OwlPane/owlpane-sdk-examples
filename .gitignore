@@ -12,6 +12,9 @@ apps/ruby/.bundle
 pii-canary/node_modules
 sdk-*/
 apps/demo-server/node_modules
+apps/web-sqlite/node_modules
+apps/web-sqlite/dist
+apps/web-sqlite/data
 
 # local agent tooling state; never commit
 .clawness/

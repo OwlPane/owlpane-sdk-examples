@@ -22,6 +22,7 @@ In the console, create **one project per app** (names must match `dogfood.manife
 | `owlpane-sdk-react-native` | [`apps/react-native`](apps/react-native) | Mobile-style spans + `telemetry.sdk.language=react-native` (shared emitter) |
 | `owlpane-sdk-serverless` | [`apps/serverless`](apps/serverless) | Lambda-style spans with `faas.name` (shared emitter) |
 | `owlpane-sdk-browser` | [`apps/browser`](apps/browser) | `@owlpane/browser` (Browser RUM; same pin file / env) |
+| `owlpane-web-sqlite` | [`apps/web-sqlite`](apps/web-sqlite) | Full-stack **SQLite** storefront (`@owlpane/node` + `@owlpane/browser` + `rrweb`): Browser RUM, Sessions, Session Replay, Product Analytics funnel, SQLite DB spans, plus Synthetics & Private Locations (`scripts/setup-web-sqlite-synthetics.mjs`) |
 
 Each project gets its **own ingest key** (`owl_ing_*`). `OTEL_SERVICE_NAME` is set to the project slug (same rule as **InstallGuide** in the console).
 

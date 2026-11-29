@@ -1,0 +1,23 @@
+{
+  "name": "owlpane-web-sqlite-example",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build:web": "vite build",
+    "start": "node --import tsx src/server.ts",
+    "dev": "vite build && node --import tsx src/server.ts",
+    "seed": "node --import tsx src/seed-traffic.ts"
+  },
+  "dependencies": {
+    "@owlpane/browser": "^0.1.12",
+    "@owlpane/node": "^0.1.12",
+    "rrweb": "^2.0.0-alpha.4",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.0"
+  }
+}
