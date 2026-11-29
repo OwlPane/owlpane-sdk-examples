@@ -60,6 +60,12 @@ public class App {
       errSpan.recordException(ex);
       errSpan.setStatus(StatusCode.ERROR, ex.getMessage());
       errSpan.end();
+
+      // Trigger a minor GC cycle so jvm.gc.duration emits samples during short dogfood bursts.
+      byte[] scratch = new byte[2 * 1024 * 1024];
+      scratch[0] = 1;
+      scratch = null;
+      System.gc();
     }
     Logger.getLogger("owlpane.dogfood")
         .info("dogfood log heartbeat (" + System.getenv().getOrDefault("OTEL_SERVICE_NAME", "owlpane-dogfood") + ")");
