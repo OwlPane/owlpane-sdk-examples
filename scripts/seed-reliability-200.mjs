@@ -74,7 +74,7 @@ const checks = (d) => d.checks;
 
 const heartbeat = await ensure("Heartbeat: nightly backup", "/v1/uptime/checks", checks, byName("Nightly backup heartbeat"), "/v1/uptime/checks", {
   name: "Nightly backup heartbeat",
-  kind: "heartbeat",
+  probeKind: "heartbeat",
   intervalMinutes: 1440,
   graceSeconds: 900,
   channelIds: [],
@@ -82,9 +82,9 @@ const heartbeat = await ensure("Heartbeat: nightly backup", "/v1/uptime/checks",
   tags: ["reliability-demo"],
 });
 const demoChecks = [
-  { name: "Public DNS resolves owlpane.com", kind: "dns", url: "owlpane.com", dnsRecordType: "A" },
-  { name: "TLS certificate owlpane.com", kind: "tls", url: "owlpane.com:443" },
-  { name: "TCP api.owlpane.com:443", kind: "tcp", url: "api.owlpane.com:443" },
+  { name: "Public DNS resolves owlpane.com", probeKind: "dns", url: "dns://owlpane.com?type=A" },
+  { name: "TLS certificate owlpane.com", probeKind: "tls", url: "tls://owlpane.com:443" },
+  { name: "TCP api.owlpane.com:443", probeKind: "tcp", url: "tcp://api.owlpane.com:443" },
 ];
 const createdChecks = [];
 for (const c of demoChecks) {
@@ -128,7 +128,7 @@ await ensure("Status page: reliability-demo", "/v1/status-pages", (d) => d.pages
 });
 
 const mStart = new Date(Date.now() + 3 * 86_400_000);
-await ensure("Maintenance: monthly DB patching", "/v1/uptime/maintenance", (d) => d.windows, byName("Monthly DB patching"), "/v1/uptime/maintenance", {
+await ensure("Maintenance: monthly DB patching", "/v1/uptime/maintenance-windows", (d) => d.windows, byName("Monthly DB patching"), "/v1/uptime/maintenance-windows", {
   title: "Monthly DB patching",
   message: "Database minor version upgrade.",
   startsAt: mStart.toISOString(),
