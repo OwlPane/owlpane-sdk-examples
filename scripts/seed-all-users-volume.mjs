@@ -53,6 +53,9 @@ const SEED_USERS = [
   { email: "business-lake@owlpane.test", slug: "business-lake", plan: "team", mode: "lake" },
   { email: "business-lake-realtime@owlpane.test", slug: "business-lake-realtime", plan: "team", mode: "lake_realtime" },
   { email: "business-realtime@owlpane.test", slug: "business-realtime", plan: "team", mode: "realtime" },
+  { email: "enterprise-lake@owlpane.test", slug: "enterprise-lake", plan: "enterprise", mode: "lake" },
+  { email: "enterprise-lake-realtime@owlpane.test", slug: "enterprise-lake-realtime", plan: "enterprise", mode: "lake_realtime" },
+  { email: "enterprise-realtime@owlpane.test", slug: "enterprise-realtime", plan: "enterprise", mode: "realtime" },
 ];
 
 const SERVICES = ["checkout-api", "orders-svc", "payments-svc", "inventory-svc", "auth-gateway"];
