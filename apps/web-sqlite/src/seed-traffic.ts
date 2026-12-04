@@ -16,7 +16,7 @@ const browserKey =
   "";
 const serviceName = process.env.OWLPANE_BROWSER_SERVICE_NAME ?? "owlpane-web-sqlite-browser";
 const environment = process.env.OWLPANE_ENVIRONMENT ?? "development";
-const release = process.env.OWLPANE_SERVICE_VERSION ?? process.env.OWLPANE_SDK_VERSION ?? "0.2.0";
+const release = process.env.OWLPANE_SERVICE_VERSION ?? process.env.OWLPANE_SDK_VERSION ?? "0.2.1";
 
 const hex = (bytes: number) => crypto.randomBytes(bytes).toString("hex");
 const nsStr = (ms: number) => `${Math.floor(ms)}000000`;

@@ -10,8 +10,8 @@
     "seed": "node --import tsx src/seed-traffic.ts"
   },
   "dependencies": {
-    "@owlpane/browser": "^0.2.0",
-    "@owlpane/node": "^0.2.0",
+    "@owlpane/browser": "^0.2.1",
+    "@owlpane/node": "^0.2.1",
     "rrweb": "^2.2.2",
     "sql.js": "^1.13.0"
   },

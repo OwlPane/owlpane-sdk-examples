@@ -3,7 +3,7 @@ module owlpane-dogfood-go
 go 1.27.4
 
 require (
-	github.com/OwlPane/owlpane-sdk/packages/go v0.2.0
+	github.com/OwlPane/owlpane-sdk/packages/go v0.2.1
 	go.opentelemetry.io/otel v1.47.0
 	go.opentelemetry.io/otel/trace v1.47.0
 )
