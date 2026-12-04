@@ -30,7 +30,7 @@ const rum = init({
   projectKey,
   serviceName,
   environment,
-  release: rawEnv.OWLPANE_SERVICE_VERSION ?? rawEnv.OWLPANE_SDK_VERSION ?? "0.2.0",
+  release: rawEnv.OWLPANE_SERVICE_VERSION ?? rawEnv.OWLPANE_SDK_VERSION ?? "0.2.1",
   ...(isNode
     ? {
         env: {

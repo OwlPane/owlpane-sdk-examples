@@ -9,7 +9,7 @@ if [ -f "$ROOT/.env" ]; then
   set +a
 fi
 cd "$APP_DIR"
-TARGET_SDK="$(cat "$ROOT/sdk-published.version" 2>/dev/null | tr -d '[:space:]' || echo "0.2.0")"
+TARGET_SDK="$(cat "$ROOT/sdk-published.version" 2>/dev/null | tr -d '[:space:]' || echo "0.2.1")"
 INSTALLED_SDK="$(node -p "require('./node_modules/@owlpane/node/package.json').version" 2>/dev/null || true)"
 if [ ! -d node_modules ] || [ "$INSTALLED_SDK" != "$TARGET_SDK" ]; then
   npm install --no-audit --no-fund
