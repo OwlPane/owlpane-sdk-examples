@@ -110,7 +110,7 @@ console.log(`Live tenant metrics (last ${minutes}m${envQ ? ` env=${envQ}` : ''})
 console.log(`Checked ${rows.length} starter(s): ${need ? Math.round((100 * hit) / need) : 0}% of metric widget names present\n`)
 
 for (const r of slugResults.slice(0, 20)) {
-  if (r.note) console.log(`  —  ${r.slug}  (${r.note})`)
+  if (r.note) console.log(`  -  ${r.slug}  (${r.note})`)
   else console.log(`  ${r.pct}%  ${r.slug}  (${r.found}/${r.total})${r.missing?.length ? `  missing: ${r.missing.join(', ')}` : ''}`)
 }
 

@@ -9,7 +9,7 @@ if [ "$MODE" = "--loop" ] || [ "$MODE" = "-l" ]; then
 fi
 if [ -n "$MODE" ] && [ "$MODE" != "--once" ]; then
   echo "Usage: $0 [--once | --loop]" >&2
-  echo "  --once  default — run all SDK example apps once (incl. rust, php, dotnet)" >&2
+  echo "  --once  default - run all SDK example apps once (incl. rust, php, dotnet)" >&2
   echo "  --loop  continuous owlpane-demo-server (Ctrl+C to stop)" >&2
   echo "  Detached: ./scripts/run-dogfood-loop-daemon.sh start" >&2
   echo "  Foreground loop: ./scripts/run-dogfood-foreground.sh (demo + ticker, Ctrl+C)" >&2

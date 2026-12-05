@@ -15,7 +15,7 @@ const serviceName = rawEnv.OTEL_SERVICE_NAME ?? rawEnv.VITE_OTEL_SERVICE_NAME ??
 const environment = rawEnv.OWLPANE_ENVIRONMENT ?? rawEnv.VITE_OWLPANE_ENVIRONMENT ?? "development";
 
 if (!projectKey) {
-  console.error("Missing OWLPANE_INGEST_KEY — check examples/.env");
+  console.error("Missing OWLPANE_INGEST_KEY - check examples/.env");
   if (typeof process !== "undefined") process.exit(1);
 }
 

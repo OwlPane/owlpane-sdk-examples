@@ -36,7 +36,7 @@ async function main() {
   console.log(`Cell: ${API}`)
   for (const p of probes) {
     if (p.internal && !TOKEN) {
-      console.log(`?    ${p.id} — set OWLPANE_INTERNAL_TOKEN to probe`)
+      console.log(`?    ${p.id} - set OWLPANE_INTERNAL_TOKEN to probe`)
       continue
     }
     const status = await probe(p)

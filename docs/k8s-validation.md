@@ -1,4 +1,4 @@
-# SDK examples — k8s validation & security notes
+# SDK examples - k8s validation & security notes
 
 Run before enabling `owlpane-sdk-examples`:
 
@@ -11,15 +11,15 @@ Run before enabling `owlpane-sdk-examples`:
 | App | SDK / path | Traces | Metrics | Logs | Notes |
 |-----|------------|--------|---------|------|--------|
 | node | `@owlpane/node` | rich multi-span + error | counters/histogram | OTel logs | reference |
-| go | `owlpane` Go SDK | rich | runtime | — | env via OTEL |
-| python | PyPI `owlpane` | rich | — | — | |
-| java | OTel javaagent + App | rich | JVM runtime | — | agent pinned `v2.14.0` |
-| ruby | OTLP + app | rich | `metrics.rb` | — | |
+| go | `owlpane` Go SDK | rich | runtime | - | env via OTEL |
+| python | PyPI `owlpane` | rich | - | - | |
+| java | OTel javaagent + App | rich | JVM runtime | - | agent pinned `v2.14.0` |
+| ruby | OTLP + app | rich | `metrics.rb` | - | |
 | rust | OTel Rust + OTLP HTTP | one server span | one counter | one heartbeat log | repeated by the entrypoint interval |
-| php/dotnet/rn/serverless | `@owlpane/node` emitter | rich + language attrs | — | — | |
+| php/dotnet/rn/serverless | `@owlpane/node` emitter | rich + language attrs | - | - | |
 | demo-server | `@owlpane/node` continuous | traces/metrics/logs | HTTP :4399 | |
-| browser | `@owlpane/browser` | RUM | — | — | enable flag is on the external chart |
-| pii-canary | `@owlpane/node` | + synthetic PII-shaped logs | — | read-path comparison | env **`piiCanaryEnvironment`** (development on the external chart) |
+| browser | `@owlpane/browser` | RUM | - | - | enable flag is on the external chart |
+| pii-canary | `@owlpane/node` | + synthetic PII-shaped logs | - | read-path comparison | env **`piiCanaryEnvironment`** (development on the external chart) |
 
 Dogfood mode, the per-pod ingest key, and `OWLPANE_SDK_SOURCE` are set by the external chart when that chart is rendered.
 

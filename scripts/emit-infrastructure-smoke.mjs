@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Quick infrastructure catalog smoke (Cloud cost, Azure catalog, AWS/GCP cloud list).
- * Does not replace Floci + cloudScrapes — use alongside floci-dashboard-harness.sh.
+ * Does not replace Floci + cloudScrapes - use alongside floci-dashboard-harness.sh.
  *
  *   cd owlpane/owlpane-sdk-examples
  *   OWLPANE_INGEST_URL=… OWLPANE_INGEST_KEY_NODE=… OWLPANE_ENVIRONMENT=production \

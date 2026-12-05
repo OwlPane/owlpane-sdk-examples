@@ -53,7 +53,7 @@ async function probe(path, body) {
   if (res.status === 503) {
     const body = await res.text()
     throw new Error(
-      `${path} → 503 (ingest key lookup failed — cell Postgres/API unreachable from ingest). Body: ${body.slice(0, 120)}`,
+      `${path} → 503 (ingest key lookup failed - cell Postgres/API unreachable from ingest). Body: ${body.slice(0, 120)}`,
     )
   }
   if (!res.ok) {

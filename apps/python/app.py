@@ -8,7 +8,7 @@ from journey import emit_journeys
 
 fn = start()
 if fn is None:
-    raise SystemExit("owlpane did not start — check examples/.env")
+    raise SystemExit("owlpane did not start - check examples/.env")
 
 rich_mode = os.environ.get("OWLPANE_DOGFOOD_MODE") == "rich"
 journeys = 0

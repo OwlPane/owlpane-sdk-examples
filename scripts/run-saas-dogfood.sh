@@ -41,7 +41,7 @@ echo "==> One-shot rich telemetry (all SDK runtimes + browser RUM)"
 
 MODE="${1:-}"
 if [ "$MODE" = "--loop-demo" ]; then
-  echo "==> Continuous load (demo-server) — Ctrl+C to stop"
+  echo "==> Continuous load (demo-server) - Ctrl+C to stop"
   exec "$ROOT/apps/demo-server/run.sh"
 fi
 
@@ -51,14 +51,14 @@ ENV="${OWLPANE_ENVIRONMENT:-production}"
 cat <<EOF
 
 ==> Application plane (console)
-  ${CONSOLE}/observability/applications  — filter env: ${ENV}
-  ${CONSOLE}/observability/requests      — owlpane-sdk-node, GET /demo, POST /checkout
-  ${CONSOLE}/observability/logs            — customer.tier facet (L3/L17)
-  ${CONSOLE}/observability/explorer        — owlpane.dogfood.requests
+  ${CONSOLE}/observability/applications  - filter env: ${ENV}
+  ${CONSOLE}/observability/requests      - owlpane-sdk-node, GET /demo, POST /checkout
+  ${CONSOLE}/observability/logs            - customer.tier facet (L3/L17)
+  ${CONSOLE}/observability/explorer        - owlpane.dogfood.requests
 
 Optional:
-  ./pii-canary/run.sh                      — PII-shaped fixtures (service pii-canary)
-  ./scripts/run-saas-dogfood.sh --loop-demo  — steady charts via owlpane-demo-server
+  ./pii-canary/run.sh                      - PII-shaped fixtures (service pii-canary)
+  ./scripts/run-saas-dogfood.sh --loop-demo  - steady charts via owlpane-demo-server
 
 ==> Kubernetes + infrastructure (not from SDK examples)
   Agent on your cluster → same ingest keys / Setup → Kubernetes in console.

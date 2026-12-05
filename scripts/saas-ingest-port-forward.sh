@@ -30,7 +30,7 @@ case "${1:-start}" in
         echo "port-forward already running (pid $(cat "$PIDFILE") → 127.0.0.1:${LOCAL_PORT})"
         exit 0
       fi
-      echo "stale port-forward (healthz failed) — restarting…" >&2
+      echo "stale port-forward (healthz failed) - restarting…" >&2
       kill "$(cat "$PIDFILE")" 2>/dev/null || true
       rm -f "$PIDFILE"
     fi
@@ -65,7 +65,7 @@ case "${1:-start}" in
       echo "ok pid $(cat "$PIDFILE") → $HEALTH_URL"
       exit 0
     fi
-    echo "port-forward dead or healthz failed — run: $0 start" >&2
+    echo "port-forward dead or healthz failed - run: $0 start" >&2
     exit 1
     ;;
   watch)

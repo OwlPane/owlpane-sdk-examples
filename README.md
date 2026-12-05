@@ -2,7 +2,7 @@
 
 Runnable example applications that install the **published** Owlpane SDKs (or standard OpenTelemetry exporters) and emit traces, metrics, structured logs, and browser RUM telemetry to your Owlpane ingest gateway.
 
-**Platform matrix:** [docs.owlpane.com/sdk](https://docs.owlpane.com/sdk/node/). **Architecture & release flow:** [docs/architecture.md](./docs/architecture.md). SDK source is private **`OwlPane/owlpane-sdk`**; this repo uses **published** packages only — pin **`sdk-published.version`** (or **`./scripts/sync-pinned-sdk-version.sh <semver>`**) after each SDK release; optional **`OWLPANE_SDK_VERSION`** in `.env` for local override.
+**Platform matrix:** [docs.owlpane.com/sdk](https://docs.owlpane.com/sdk/node/). **Architecture & release flow:** [docs/architecture.md](./docs/architecture.md). SDK source is private **`OwlPane/owlpane-sdk`**; this repo uses **published** packages only - pin **`sdk-published.version`** (or **`./scripts/sync-pinned-sdk-version.sh <semver>`**) after each SDK release; optional **`OWLPANE_SDK_VERSION`** in `.env` for local override.
 
 ## Standard onboarding (one project per app)
 
@@ -57,11 +57,11 @@ chmod +x scripts/run-saas-dogfood.sh scripts/onboard-dogfood.sh run-dogfood.sh
 
 **What this covers:** OTLP from all SDK runtimes, browser RUM, `owlpane-demo-server`, and project **`pii-canary`** (onboarded via `dogfood.manifest.json`).
 
-**What this does not cover:** Kubernetes cluster metrics, infra alert templates, and network/security views — those need the **[owlpane-agent](https://github.com/OwlPane/owlpane-agent)** on your cluster. Follow [kubernetes-e2e.md](https://github.com/OwlPane/owlpane-api/blob/main/docs/ops/kubernetes-e2e.md) on the API repo.
+**What this does not cover:** Kubernetes cluster metrics, infra alert templates, and network/security views - those need the **[owlpane-agent](https://github.com/OwlPane/owlpane-agent)** on your cluster. Follow [kubernetes-e2e.md](https://github.com/OwlPane/owlpane-api/blob/main/docs/ops/kubernetes-e2e.md) on the API repo.
 
 Open **Applications**, **Requests**, **Logs**, and **Metrics explorer** on your workspace console (`OWLPANE_CONSOLE_URL`). Match the **Deploy env** filter to `OWLPANE_ENVIRONMENT` (e.g. `development` for laptop dogfood).
 
-**Preflight (SaaS):** `./scripts/saas-ingest-port-forward.sh start` then `node scripts/check-dogfood-cell.mjs`. This checks ingest OTLP **and** `GET $OWLPANE_API_URL/healthz` (`db` must be `true`). If ingest returns `503` with `Temporarily unavailable, retry`, the cell Postgres pool is unreachable from ingest — metrics never land and the console cannot query.
+**Preflight (SaaS):** `./scripts/saas-ingest-port-forward.sh start` then `node scripts/check-dogfood-cell.mjs`. This checks ingest OTLP **and** `GET $OWLPANE_API_URL/healthz` (`db` must be `true`). If ingest returns `503` with `Temporarily unavailable, retry`, the cell Postgres pool is unreachable from ingest - metrics never land and the console cannot query.
 
 **Clear telemetry (save disk):** `./scripts/clear-telemetry-ingestion.sh` (local R2 lake catalog + objects); add `--remote` for the SaaS cell and `--usage` to reset local `usage_daily`.
 

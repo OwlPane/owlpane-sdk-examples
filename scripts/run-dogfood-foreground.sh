@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Foreground dogfood loop: demo-server (Node) + runtime ticker. Ctrl+C stops both.
-# Not detached — use run-dogfood-loop-daemon.sh for background.
+# Not detached - use run-dogfood-loop-daemon.sh for background.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ -f "$ROOT/.env" ]; then
@@ -41,9 +41,9 @@ else
 fi
 if ! node "$ROOT/scripts/check-dogfood-cell.mjs"; then
   if dogfood_is_saas; then
-    echo "[dogfood-foreground] SaaS preflight failed — fix remote Postgres / port-forward, or switch to LOCAL (.env.local.example)" >&2
+    echo "[dogfood-foreground] SaaS preflight failed - fix remote Postgres / port-forward, or switch to LOCAL (.env.local.example)" >&2
   else
-    echo "[dogfood-foreground] local preflight failed — start API (:4100), ingest (:4318), then ./scripts/onboard-dogfood.sh --write-env" >&2
+    echo "[dogfood-foreground] local preflight failed - start API (:4100), ingest (:4318), then ./scripts/onboard-dogfood.sh --write-env" >&2
   fi
   exit 1
 fi

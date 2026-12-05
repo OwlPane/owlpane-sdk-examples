@@ -15,7 +15,7 @@ if [[ ! -f .env ]] || ! grep -q 'owlpane-api.crikiq.com' .env 2>/dev/null; then
     cp .env.production-saas.bak .env
     echo "Copied .env.production-saas.bak → .env"
   else
-    echo "Missing SaaS .env — copy .env.saas.example and fill login + ingest URL (14318)." >&2
+    echo "Missing SaaS .env - copy .env.saas.example and fill login + ingest URL (14318)." >&2
     exit 1
   fi
 fi
