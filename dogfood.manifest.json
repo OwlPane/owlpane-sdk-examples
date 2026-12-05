@@ -1,5 +1,5 @@
 {
-  "description": "One Owlpane console project (and ingest key) per app — same as customer onboarding.",
+  "description": "One Owlpane console project (and ingest key) per app - same as customer onboarding.",
   "apps": [
     {
       "id": "node",

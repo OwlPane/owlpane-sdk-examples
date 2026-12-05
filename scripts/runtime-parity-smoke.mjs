@@ -104,7 +104,7 @@ async function main() {
 
   console.log(`runtime parity (${minutes}m, env=${envQ})\n${lines.join('\n')}`)
   if (failed) {
-    console.error(`\n${failed} app(s) missing logs or trace traffic — run ./dogfood-loop.sh and wait 2+ ticker cycles`)
+    console.error(`\n${failed} app(s) missing logs or trace traffic - run ./dogfood-loop.sh and wait 2+ ticker cycles`)
     process.exit(1)
   }
 }

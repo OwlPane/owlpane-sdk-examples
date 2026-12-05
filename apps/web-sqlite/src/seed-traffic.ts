@@ -84,7 +84,7 @@ function buildRrwebEvents(sessionUrl: string, baseMs: number, title: string) {
                   tagName: "body",
                   attributes: { style: "margin:0;padding:24px;font-family:system-ui;background:#0f172a;color:#f8fafc" },
                   childNodes: [
-                    { type: 2, id: 8, tagName: "h1", attributes: {}, childNodes: [{ type: 3, id: 9, textContent: `OwlShop SQLite — ${title}` }] },
+                    { type: 2, id: 8, tagName: "h1", attributes: {}, childNodes: [{ type: 3, id: 9, textContent: `OwlShop SQLite - ${title}` }] },
                     {
                       type: 2,
                       id: 10,

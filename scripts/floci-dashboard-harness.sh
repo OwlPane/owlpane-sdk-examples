@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local AWS / Azure / GCP emulators for infrastructure + library dashboard dogfood.
-# https://floci.io/ — no real cloud credentials.
+# https://floci.io/ - no real cloud credentials.
 #
 #   ./scripts/floci-dashboard-harness.sh start [aws|azure|gcp|all]
 #   ./scripts/floci-dashboard-harness.sh stop [aws|azure|gcp|all]
@@ -9,7 +9,7 @@
 #   ./scripts/floci-dashboard-harness.sh doctor
 #
 # Pair emulators with Prometheus exporters (YACE, azure_metrics_exporter, stackdriver_exporter)
-# and owlpane-agent integrations.cloudScrapes — see owlpane/api/docs/ops/floci-infrastructure-dogfood.md
+# and owlpane-agent integrations.cloudScrapes - see owlpane/api/docs/ops/floci-infrastructure-dogfood.md
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -144,7 +144,7 @@ cmd_status() {
     if [[ -f "$STATE_DIR/$c.on" ]]; then
       echo "  $c: started (marker present)"
     else
-      echo "  $c: —"
+      echo "  $c: -"
     fi
   done
   if command -v floci >/dev/null 2>&1; then

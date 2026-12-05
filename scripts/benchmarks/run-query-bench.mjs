@@ -39,7 +39,7 @@ for (let i = 0; i < runs; i++) {
   await res.arrayBuffer()
   times.push(performance.now() - t0)
   if (!res.ok) {
-    console.error(`Request failed: ${res.status} (auth may be required — use console session cookie or PAT)`)
+    console.error(`Request failed: ${res.status} (auth may be required - use console session cookie or PAT)`)
     process.exit(1)
   }
 }

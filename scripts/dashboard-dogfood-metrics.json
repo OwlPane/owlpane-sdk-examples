@@ -1,5 +1,5 @@
 {
-  "description": "Synthetic gauge names for emit-dashboard-library-metrics.mjs — keep in sync with dashboard-library-coverage-report.ts",
+  "description": "Synthetic gauge names for emit-dashboard-library-metrics.mjs - keep in sync with dashboard-library-coverage-report.ts",
   "lanes": {
     "Owlpane": "platform-cell",
     "Kubernetes(owlpane-otel-collector)": "k8s-agent",

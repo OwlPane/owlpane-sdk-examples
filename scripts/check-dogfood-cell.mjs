@@ -58,7 +58,7 @@ async function apiHealth() {
     process.exit(1)
   }
   if (!body.store) {
-    console.error('Telemetry store not healthy — set OWLPANE_LAKE_S3_* and OWLPANE_DATABASE_URL on the API.')
+    console.error('Telemetry store not healthy - set OWLPANE_LAKE_S3_* and OWLPANE_DATABASE_URL on the API.')
     process.exit(1)
   }
 }

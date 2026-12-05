@@ -32,7 +32,7 @@ end
 begin
   setup_dogfood_metrics!(endpoint: endpoint, headers: headers)
 rescue LoadError => e
-  warn "Ruby runtime metrics skipped (#{e.message}) — add opentelemetry-metrics-sdk to Gemfile"
+  warn "Ruby runtime metrics skipped (#{e.message}) - add opentelemetry-metrics-sdk to Gemfile"
 end
 
 rich = ENV["OWLPANE_DOGFOOD_MODE"] == "rich"

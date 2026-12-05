@@ -22,7 +22,7 @@ func main() {
 		log.Fatal(err)
 	}
 	if shutdown == nil {
-		log.Fatal("owlpane did not start — check examples/.env")
+		log.Fatal("owlpane did not start - check examples/.env")
 	}
 
 	rich := os.Getenv("OWLPANE_DOGFOOD_MODE") == "rich"

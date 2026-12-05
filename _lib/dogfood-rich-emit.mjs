@@ -41,7 +41,7 @@ owlpane.start({
 });
 
 if (!isEnabled()) {
-  console.error("owlpane did not start — check examples/.env");
+  console.error("owlpane did not start - check examples/.env");
   process.exit(1);
 }
 

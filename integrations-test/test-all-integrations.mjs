@@ -238,7 +238,7 @@ async function main() {
 
   console.log("\n=== Owlpane Integrations Verification Summary ===");
   for (const r of results) {
-    console.log(`[${r.status.padEnd(4)}] ${r.name} (${r.ms}ms) — ${r.detail}`);
+    console.log(`[${r.status.padEnd(4)}] ${r.name} (${r.ms}ms) - ${r.detail}`);
   }
   const failed = results.filter((r) => r.status === "FAIL").length;
   console.log(`\nTotal: ${results.length} | Pass: ${results.filter((r) => r.status === "PASS").length} | Skip: ${results.filter((r) => r.status === "SKIP").length} | Fail: ${failed}`);
