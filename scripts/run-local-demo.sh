@@ -40,10 +40,10 @@ else
   CONSOLE="${OWLPANE_CONSOLE_URL:-http://127.0.0.1:4200}"
   echo "Local Console Verification Checklist (${CONSOLE}):"
   echo "  1. Applications -> Node.js / Python / Go / Java / Ruby (env: ${OWLPANE_ENVIRONMENT})"
-  echo "  2. Requests     -> /observability/requests — owlpane-sdk-* (GET /demo -> SELECT orders & POST /checkout)"
+  echo "  2. Requests     -> /observability/requests - owlpane-sdk-* (GET /demo -> SELECT orders & POST /checkout)"
   echo "  3. Logs         -> Group histogram by customer.tier; show more values on Fields (L3/L17)"
   echo "  4. Search       -> What's different? baseline 'Just before' (T3)"
-  echo "  5. Metrics      -> /observability/explorer — owlpane.dogfood.requests or http.server.request.duration"
+  echo "  5. Metrics      -> /observability/explorer - owlpane.dogfood.requests or http.server.request.duration"
   echo "  6. Frontend/RUM -> owlpane-sdk-browser page load, feature flag, exception spans"
-  echo "  7. Dashboards   -> /observability/dashboards/library or /templates — install a starter pack"
+  echo "  7. Dashboards   -> /observability/dashboards/library or /templates - install a starter pack"
 fi

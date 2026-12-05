@@ -58,7 +58,7 @@ if (owlpane.isEnabled()) {
   emitLeakBatch();
   console.log(`[pii-canary] emitting every ${INTERVAL_MS}ms to ${process.env.OWLPANE_ENDPOINT}`);
 } else {
-  console.warn("[pii-canary] OWLPANE_ENDPOINT not set — telemetry disabled (HTTP /emit still runs locally)");
+  console.warn("[pii-canary] OWLPANE_ENDPOINT not set - telemetry disabled (HTTP /emit still runs locally)");
 }
 
 createServer((req, res) => {

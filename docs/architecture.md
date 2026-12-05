@@ -14,8 +14,8 @@ Public companion to the **private** [owlpane-sdk](https://github.com/OwlPane/owl
 
 ## What does **not** live here
 
-- SDK source (`packages/node`, codegen, contract schema) — **owlpane-sdk** only.
-- npm/PyPI publish — **Publish SDK** on `sdk-v*` tags in owlpane-sdk.
+- SDK source (`packages/node`, codegen, contract schema) - **owlpane-sdk** only.
+- npm/PyPI publish - **Publish SDK** on `sdk-v*` tags in owlpane-sdk.
 
 ## CI/CD flow
 
@@ -42,6 +42,6 @@ flowchart LR
 
 1. Copy `.env.local.example` → `.env`.
 2. `./scripts/onboard-dogfood.sh --write-env` (needs API + console).
-3. `./run-dogfood.sh` — installs **`@owlpane/node@<sdk-published.version>`** from npm unless you override `OWLPANE_SDK_SOURCE`.
+3. `./run-dogfood.sh` - installs **`@owlpane/node@<sdk-published.version>`** from npm unless you override `OWLPANE_SDK_SOURCE`.
 
-After an SDK release, update **`sdk-published.version`** (e.g. **`./scripts/sync-pinned-sdk-version.sh <semver>`**). Docker and `run.sh` read that file or **`OWLPANE_SDK_VERSION`** / **`SDK_VERSION`** — no mass string replace across the repo.
+After an SDK release, update **`sdk-published.version`** (e.g. **`./scripts/sync-pinned-sdk-version.sh <semver>`**). Docker and `run.sh` read that file or **`OWLPANE_SDK_VERSION`** / **`SDK_VERSION`** - no mass string replace across the repo.

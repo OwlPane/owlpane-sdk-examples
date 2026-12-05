@@ -44,6 +44,6 @@ const body = {
 const res = await fetch(`${endpoint}/v1/logs`, { method: "POST", headers, body: JSON.stringify(body) });
 if (!res.ok) {
   const text = await res.text().catch(() => "");
-  console.error(`dogfood-emit-log: POST /v1/logs ${res.status}${text ? ` — ${text.slice(0, 200)}` : ""}`);
+  console.error(`dogfood-emit-log: POST /v1/logs ${res.status}${text ? ` - ${text.slice(0, 200)}` : ""}`);
   process.exit(1);
 }

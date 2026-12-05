@@ -29,8 +29,8 @@ gh workflow run publish-sdk-example-images.yml -R OwlPane/owlpane-sdk \
 
 Optional org admin steps (only if you want to re-link packages to this repo instead):
 
-1. **Actions workflow permissions** — org **Read and write** for workflows.
-2. **Package settings** — grant **owlpane-sdk-examples** write on each `sdk-example-*` package.
+1. **Actions workflow permissions** - org **Read and write** for workflows.
+2. **Package settings** - grant **owlpane-sdk-examples** write on each `sdk-example-*` package.
 3. **Optional `GHCR_PUSH_TOKEN`** on this repo if packages stay SDK-linked but you push from here anyway.
 
 ## Re-run after fix

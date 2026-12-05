@@ -43,7 +43,7 @@ function tier1CatalogEntry(entry) {
 
 function metricsFromCatalog() {
   if (!existsSync(catalogPath)) {
-    console.error(`Missing ${catalogPath} — run: cd owlpane/api && npm run build:starter-catalog`)
+    console.error(`Missing ${catalogPath} - run: cd owlpane/api && npm run build:starter-catalog`)
     process.exit(1)
   }
   const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))

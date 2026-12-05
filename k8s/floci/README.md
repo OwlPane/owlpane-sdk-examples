@@ -20,7 +20,7 @@ Merge `owlpane/agent/values-floci-dogfood.yaml` into your agent Helm upgrade (se
 If YACE cannot reach Floci, patch the endpoint ConfigMap:
 
 ```bash
-# Linux Docker Desktop — usually still host.docker.internal
+# Linux Docker Desktop - usually still host.docker.internal
 kubectl -n owlpane-floci edit configmap yace-env
 # Or map host gateway:
 # aws_endpoint_url: "http://172.17.0.1:4566"

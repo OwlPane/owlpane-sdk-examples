@@ -9,5 +9,5 @@ MARKER="$ROOT/.dogfood-laptop-off"
 pkill -f "port-forward svc/owlpane-ingest" 2>/dev/null || true
 
 date -u +%Y-%m-%dT%H:%M:%SZ > "$MARKER"
-echo "Created $MARKER — start-saas-dogfood.sh will refuse until you: rm $MARKER"
+echo "Created $MARKER - start-saas-dogfood.sh will refuse until you: rm $MARKER"
 echo "Laptop dogfood stopped. Offboard console projects separately when ready."

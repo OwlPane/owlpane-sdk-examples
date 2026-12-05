@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Browser SDK is not a headless Node app — emit OTLP logs + a RUM-style trace burst for the ticker.
+# Browser SDK is not a headless Node app - emit OTLP logs + a RUM-style trace burst for the ticker.
 set -euo pipefail
 cd "$(dirname "$0")"
 # shellcheck source=../../_lib/dogfood-env.sh

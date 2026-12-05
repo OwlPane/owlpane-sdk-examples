@@ -201,13 +201,13 @@ if (jsonOut) {
 } else {
   console.log(`Cloud infrastructure gate (env=${ENV}, last ${MINUTES}m)\n`)
   for (const c of checks) {
-    console.log(`  ${c.ok ? 'PASS' : 'FAIL'}  ${c.id}  —  ${c.detail}`)
+    console.log(`  ${c.ok ? 'PASS' : 'FAIL'}  ${c.id}  -  ${c.detail}`)
   }
   console.log(`\n${report.ok ? 'GATE PASSED' : 'GATE FAILED'} (${failed.length} failed)`)
   if (!report.ok) {
     console.log('\nFix AWS gate: run ./scripts/run-local-cloud-dogfood.sh (Floci start aws) or emit-cloud-dogfood.mjs, wait 45s.')
-    console.log('     Azure/GCP prod proof: owlpane/api/docs/ops/crikiq-cloud-proof-checklist.md — not Floci tri-cloud.')
-    console.log('     Match OWLPANE_ENVIRONMENT (or OWLPANE_VERIFY_ENV) to ingest keys — see .env.example.')
+    console.log('     Azure/GCP prod proof: owlpane/api/docs/ops/crikiq-cloud-proof-checklist.md - not Floci tri-cloud.')
+    console.log('     Match OWLPANE_ENVIRONMENT (or OWLPANE_VERIFY_ENV) to ingest keys - see .env.example.')
   }
 }
 

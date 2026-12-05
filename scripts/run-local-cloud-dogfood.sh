@@ -48,7 +48,7 @@ preflight() {
     fi
   fi
   if ! curl -sf "${api}/healthz" | grep -q '"ok":true'; then
-    echo "Owlpane API not healthy at ${api}/healthz — start API + ingest (see docs/ops/local-dev-full-stack.md)" >&2
+    echo "Owlpane API not healthy at ${api}/healthz - start API + ingest (see docs/ops/local-dev-full-stack.md)" >&2
     exit 1
   fi
   command -v node >/dev/null || { echo "node required" >&2; exit 1; }
@@ -56,7 +56,7 @@ preflight() {
 
 start_floci() {
   if [[ "${SKIP_FLOCI:-}" == "1" ]]; then return 0; fi
-  log "Floci (AWS emulator — primary local cloud gate)"
+  log "Floci (AWS emulator - primary local cloud gate)"
   echo "Azure/GCP library proof: crikiq prod checklist, not Floci tri-cloud." >&2
   "$ROOT/scripts/floci-dashboard-harness.sh" start aws || {
     echo "Floci optional: set SKIP_FLOCI=1 to continue emit-only" >&2
@@ -70,7 +70,7 @@ install_yace() {
     return 0
   fi
   if ! kubectl cluster-info >/dev/null 2>&1; then
-    log "No kubectl cluster — skipping cloud K8s (use SKIP_K8S=1 explicitly). Emit lane still runs."
+    log "No kubectl cluster - skipping cloud K8s (use SKIP_K8S=1 explicitly). Emit lane still runs."
     return 0
   fi
   log "YACE + static Azure/GCP exporters (Docker Desktop K8s)"

@@ -184,7 +184,7 @@ async function main() {
       const existing = envFile[app.ingestKeyEnv] ?? "";
       if (!rotateKeys && (await ingestKeyWorks(existing))) {
         ingestKey = existing;
-        console.log(`Project ${name} exists — reusing key from .env`);
+        console.log(`Project ${name} exists - reusing key from .env`);
       } else {
         const keyRes = await api(`/v1/projects/${project.id}/keys`, {
           method: "POST",
@@ -194,8 +194,8 @@ async function main() {
         ingestKey = keyRes.key;
         console.log(
           rotateKeys
-            ? `Project ${name} exists — rotated ingest key (--rotate-keys)`
-            : `Project ${name} exists — issued new ingest key (.env key invalid)`,
+            ? `Project ${name} exists - rotated ingest key (--rotate-keys)`
+            : `Project ${name} exists - issued new ingest key (.env key invalid)`,
         );
       }
     }
