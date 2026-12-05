@@ -30,7 +30,7 @@ const apiKey =
   "";
 const browserKey = process.env.OWLPANE_INGEST_KEY_BROWSER || apiKey;
 const environment = process.env.OWLPANE_ENVIRONMENT ?? "development";
-const release = process.env.OWLPANE_SERVICE_VERSION ?? process.env.OWLPANE_SDK_VERSION ?? "0.2.0";
+const release = process.env.OWLPANE_SERVICE_VERSION ?? process.env.OWLPANE_SDK_VERSION ?? "0.2.1";
 const serviceName = process.env.OTEL_SERVICE_NAME ?? "owlpane-web-sqlite";
 const browserServiceName = process.env.OWLPANE_BROWSER_SERVICE_NAME ?? "owlpane-web-sqlite-browser";
 

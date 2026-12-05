@@ -21,7 +21,7 @@ const cfg = window.__OWLPANE_CONFIG__ ?? {
   projectKey: "",
   serviceName: "owlpane-web-sqlite-browser",
   environment: "development",
-  release: "0.2.0",
+  release: "0.2.1",
 };
 
 const resolvedEndpoint = cfg.ingestUrl.startsWith("/") ? `${window.location.origin}${cfg.ingestUrl}` : cfg.ingestUrl;
