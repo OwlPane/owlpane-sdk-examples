@@ -11,9 +11,13 @@ if [ "${OWLPANE_SDK_SOURCE:-}" = "published" ]; then
   REQ=requirements-published.txt
 fi
 if [ "${OWLPANE_SDK_SOURCE:-}" = "published" ]; then
-  .venv/bin/pip install -q "owlpane==${OWLPANE_SDK_VERSION}"
+  if ! .venv/bin/python -c "import importlib.metadata as m, sys; sys.exit(0 if m.version('owlpane') == '${OWLPANE_SDK_VERSION}' else 1)" 2>/dev/null; then
+    .venv/bin/pip install -q "owlpane==${OWLPANE_SDK_VERSION}"
+  fi
 elif ! .venv/bin/python -c "import owlpane" 2>/dev/null; then
   .venv/bin/pip install -q -r "$REQ"
 fi
 .venv/bin/python app.py
-node ../../_lib/dogfood-emit-log.mjs || true
+if command -v node >/dev/null 2>&1; then
+  node ../../_lib/dogfood-emit-log.mjs || true
+fi

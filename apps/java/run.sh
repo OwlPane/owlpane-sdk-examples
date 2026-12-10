@@ -35,5 +35,7 @@ export OTEL_INSTRUMENTATION_RUNTIME_TELEMETRY_ENABLED="${OTEL_INSTRUMENTATION_RU
 export OTEL_METRIC_EXPORT_INTERVAL="${OTEL_METRIC_EXPORT_INTERVAL:-5000}"
 export OWLPANE_JAVA_DOGFOOD_SLEEP_SEC="${OWLPANE_JAVA_DOGFOOD_SLEEP_SEC:-12}"
 java -javaagent:lib/opentelemetry-javaagent.jar -cp "out:$CP" App
-node ../../_lib/dogfood-emit-log.mjs || true
+if command -v node >/dev/null 2>&1; then
+  node ../../_lib/dogfood-emit-log.mjs || true
+fi
 echo "span emitted (${OTEL_SERVICE_NAME})"

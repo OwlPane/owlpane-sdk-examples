@@ -20,4 +20,6 @@ fi
 "${BUNDLE_CMD[@]}" config set --local path vendor/bundle
 "${BUNDLE_CMD[@]}" install --quiet
 "${BUNDLE_CMD[@]}" exec ruby app.rb
-node ../../_lib/dogfood-emit-log.mjs || true
+if command -v node >/dev/null 2>&1; then
+  node ../../_lib/dogfood-emit-log.mjs || true
+fi

@@ -23,7 +23,8 @@ RUN --mount=type=secret,id=GITHUB_TOKEN,required=false \
   && sed -i '/^replace /d' go.mod \
   && go mod edit -require=github.com/OwlPane/owlpane-sdk/packages/go@v${SDK_V} \
   && go mod tidy \
-  && go mod download
+  && go mod download \
+  && go build -o /app/apps/go/owlpane-dogfood-go .
 # Run as an unprivileged user; the entrypoint writes only under /app and $HOME.
 RUN chown -R 10001:10001 /app /go
 USER 10001:10001
