@@ -6,7 +6,7 @@ WORKDIR /app
 COPY sdk-published.version ./sdk-published.version
 COPY _lib ./_lib
 COPY dogfood.manifest.json ./
-COPY apps/python/app.py apps/python/run.sh ./apps/python/
+COPY apps/python/app.py apps/python/journey.py apps/python/run.sh ./apps/python/
 COPY apps/python/requirements-published.txt ./apps/python/
 COPY docker/app-k8s-entrypoint.sh docker/resolve-sdk-version.sh /docker/
 RUN chmod +x /docker/app-k8s-entrypoint.sh /docker/resolve-sdk-version.sh apps/python/run.sh \
